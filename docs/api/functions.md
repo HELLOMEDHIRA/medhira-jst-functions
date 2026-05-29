@@ -4,7 +4,7 @@ API reference for MEDHIRA JST Functions.
 
 ## getLocaleByCode
 
-Get locale information by language code.
+Get locale information by language code. Input is trimmed and matched case-insensitively.
 
 ### Syntax
 
@@ -16,29 +16,33 @@ const locale = getLocaleByCode(code);
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `code` | string | Language code (e.g., 'en', 'en-US', 'aa') |
+| `code` | string | Locale code such as `en-us`, `en-US`, or `aa` |
 
 ### Returns
 
-`LocaleInterface | string` - Locale object or error string
+`LocaleInterface | null` — locale object when found, otherwise `null`
 
 ### Example
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
-const locale = getLocaleByCode('aa');
-// { id: 4096, language: 'Afar', location: null, tag: 'aa' }
+const locale = getLocaleByCode('en-US');
 
-const invalid = getLocaleByCode('xxx');
-// 'Code is invalid !!!'
+if (isLocale(locale)) {
+  console.log(locale);
+  // { id: 1033, language: 'English', location: 'United States', tag: 'en-US' }
+}
+
+console.log(getLocaleByCode('xxx'));
+// null
 ```
 
 ---
 
 ## getLocaleList
 
-Get all available locales.
+Get all available locales as a safe copy that cannot mutate internal package data.
 
 ### Syntax
 
@@ -48,7 +52,7 @@ const locales = getLocaleList();
 
 ### Returns
 
-`LocaleKeyInterface` - Object with all locale codes as keys
+`LocaleKeyInterface` — object with all locale codes as lowercase keys
 
 ### Example
 
@@ -72,25 +76,26 @@ Search locales by language name.
 ### Syntax
 
 ```js
-const results = getLocaleByLanguage(word);
+const results = getLocaleByLanguage(word, options);
 ```
 
 ### Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `word` | string | Language name to search (case-insensitive) |
+| `word` | string | Language name to search |
+| `options.exact` | boolean | When `true`, matches the full language name exactly |
 
 ### Returns
 
-`LocaleInterface[] | []` - Array of matching locales
+`LocaleInterface[]` — array of matching locales
 
 ### Example
 
 ```js
 import { getLocaleByLanguage } from 'medhira-jst-functions';
 
-const english = getLocaleByLanguage('en');
+const english = getLocaleByLanguage('English', { exact: true });
 // [
 //   { id: 4096, language: 'English', location: 'World', tag: 'en-001' },
 //   { id: 9225, language: 'English', location: 'Caribbean', tag: 'en-029' },
@@ -98,30 +103,34 @@ const english = getLocaleByLanguage('en');
 // ]
 
 const spanish = getLocaleByLanguage('Spanish');
-// [
-//   { id: 9226, language: 'Spanish', location: 'World', tag: 'es-419' },
-//   { id: 8204, language: 'Spanish', location: 'Argentina', tag: 'es-AR' },
-//   ...
-// ]
+// substring matches such as 'Spanish', 'Spanish (Latin America)', etc.
+```
+
+---
+
+## isLocale
+
+Type guard for nullable lookup results.
+
+### Example
+
+```js
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
+
+const locale = getLocaleByCode('fr-fr');
+
+if (isLocale(locale)) {
+  console.log(locale.tag);
+}
 ```
 
 ---
 
 ## TypeScript Interfaces
 
-```ts
-interface LocaleInterface {
-  id: number;
-  language: string;
-  location: string | null;
-  tag: string;
-}
-
-interface LocaleKeyInterface {
-  [key: string]: LocaleInterface;
-}
-```
+See the dedicated [TypeScript guide](./typescript.md).
 
 ## Next Section
 
+- [TypeScript Types](./typescript.md)
 - [User Language](../use-cases/user-language.md)

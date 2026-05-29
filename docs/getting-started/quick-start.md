@@ -1,16 +1,19 @@
 # Quick Start
 
-Get started with MEDHIRA JST Functions in 5 minutes.
+Get started with MEDHIRA JST Functions in a few minutes.
 
 ## Basic Usage
 
 ### Get Locale By Code
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
 const locale = getLocaleByCode('en-US');
-console.log(locale);
+
+if (isLocale(locale)) {
+  console.log(locale);
+}
 ```
 
 ### Get All Locales
@@ -19,7 +22,7 @@ console.log(locale);
 import { getLocaleList } from 'medhira-jst-functions';
 
 const locales = getLocaleList();
-console.log(locales);
+console.log(Object.keys(locales).length);
 ```
 
 ### Search By Language
@@ -27,22 +30,28 @@ console.log(locales);
 ```js
 import { getLocaleByLanguage } from 'medhira-jst-functions';
 
-const englishLocales = getLocaleByLanguage('English');
-console.log(englishLocales);
+const englishLocales = getLocaleByLanguage('English', { exact: true });
+console.log(englishLocales.length);
 ```
 
 ## Complete Example
 
 ```js
-import { getLocaleByCode, getLocaleList, getLocaleByLanguage } from 'medhira-jst-functions';
+import {
+  getLocaleByCode,
+  getLocaleByLanguage,
+  isLocale,
+} from 'medhira-jst-functions';
 
-// Get user's language
-const userLocale = getLocaleByCode('es-MX');
-console.log(`Language: ${userLocale.language}, Location: ${userLocale.location}`);
+const userLocale = getLocaleByCode('es-mx');
 
-// List all languages containing 'Spanish'
-const spanish = getLocaleByLanguage('Spanish');
-spanish.forEach(s => console.log(`${s.tag}: ${s.language} (${s.location})`));
+if (isLocale(userLocale)) {
+  console.log(`Language: ${userLocale.language}, Location: ${userLocale.location}`);
+}
+
+getLocaleByLanguage('Spanish', { exact: true }).forEach((locale) => {
+  console.log(`${locale.tag}: ${locale.language} (${locale.location})`);
+});
 ```
 
 ## Next Section

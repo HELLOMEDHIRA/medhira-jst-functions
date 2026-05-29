@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are welcome! Please follow these guidelines.
+Contributions are welcome. Please follow these guidelines.
 
 ## Getting Started
 
@@ -22,6 +22,9 @@ npm run build
 
 # Run lint
 npm run lint
+
+# Validate locale dataset
+npm run validate:locales
 ```
 
 ## Pull Request Guidelines

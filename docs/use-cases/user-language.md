@@ -1,63 +1,64 @@
 # User Language Selection
 
-Get user's preferred language and display localized content.
+Get a user's preferred language and display localized content.
 
 ## Basic Example
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
-// User's language from browser or device
 const userLanguage = 'en-US';
 
 function getUserLanguageInfo(code) {
   const locale = getLocaleByCode(code);
 
-  if (typeof locale === 'string') {
-    return { error: locale };
+  if (!isLocale(locale)) {
+    return { error: 'Unknown locale' };
   }
 
   return {
     language: locale.language,
     location: locale.location,
-    tag: locale.tag
+    tag: locale.tag,
   };
 }
 
 const userInfo = getUserLanguageInfo(userLanguage);
 console.log(userInfo);
-// { language: 'English', location: 'United states', tag: 'en-US' }
+// { language: 'English', location: 'United States', tag: 'en-US' }
 ```
 
 ## With Fallback
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
 function getLocalizedContent(userLocale) {
   const locale = getLocaleByCode(userLocale);
 
-  // Fallback to English if invalid
-  if (typeof locale === 'string') {
-    return getLocaleByCode('en');
+  if (!isLocale(locale)) {
+    return getLocaleByCode('en-us');
   }
 
   return locale;
 }
 
-const content = getLocalizedContent('fr-FR');
-console.log(content.language); // French
+const content = getLocalizedContent('fr-fr');
+
+if (isLocale(content)) {
+  console.log(content.language); // French
+}
 ```
 
 ## Language Display
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
 function formatLanguageDisplay(code) {
   const locale = getLocaleByCode(code);
 
-  if (typeof locale === 'string') {
+  if (!isLocale(locale)) {
     return 'Unknown';
   }
 

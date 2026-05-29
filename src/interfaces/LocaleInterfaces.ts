@@ -1,10 +1,12 @@
 interface LocaleInterface {
   id: number;
-  language?: string | null;
-  location?: string | null;
+  language: string;
+  location: string | null;
   tag: string;
 }
+
 interface LocaleKeyInterface {
-  [c: string]: LocaleInterface;
+  [code: string]: LocaleInterface;
 }
-export { LocaleInterface, LocaleKeyInterface };
+
+export type { LocaleInterface, LocaleKeyInterface };

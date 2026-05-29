@@ -12,7 +12,7 @@ title: MEDHIRA JST Functions
 
 ---
 
-MEDHIRA JST Functions is a JavaScript/TypeScript utility package for locale and language handling.
+MEDHIRA JST Functions is a zero-dependency JavaScript/TypeScript utility package for locale and language handling.
 
 !!! note
     This package works with Node.js, React Native, and Expo.
@@ -21,32 +21,49 @@ MEDHIRA JST Functions is a JavaScript/TypeScript utility package for locale and 
 
 In modern applications, internationalization is key. **MEDHIRA JST Functions** provides:
 
-- **Locale Lookup** - Find locale by language code
-- **Language Search** - Search locales by language name
-- **Complete List** - Access all available locales
-- **TypeScript Support** - Full type definitions
+- **Locale Lookup** — Find locale by language code
+- **Language Search** — Search locales by language name
+- **Complete List** — Access all available locales
+- **TypeScript Support** — Full type definitions and type guards
 
 ## Key Features
 
-- :material-translate: **Locale Lookup** - Get locale by code
-- :material-magnify: **Language Search** - Search by name
-- :material-format-list-bulleted: **Full List** - All locales
+- :material-translate: **Locale Lookup** — Get locale by code
+- :material-magnify: **Language Search** — Search by name
+- :material-format-list-bulleted: **Full List** — 828 locales
 - :material-language-typescript: **TypeScript Ready**
 
 ## Quick Example
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
-console.log(getLocaleByCode('aa'));
-// { id: 4096, language: 'Afar', location: null, tag: 'aa' }
+const locale = getLocaleByCode('en-US');
+
+if (isLocale(locale)) {
+  console.log(locale);
+  // { id: 1033, language: 'English', location: 'United States', tag: 'en-US' }
+}
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    App[Application] --> Lookup[getLocaleByCode]
+    App --> List[getLocaleList]
+    App --> Search[getLocaleByLanguage]
+    Lookup --> Data[(Locale Dataset)]
+    List --> Data
+    Search --> Data
 ```
 
 ## Functions
 
-- `getLocaleByCode(code)` - Get locale by language code
-- `getLocaleList()` - Get all available locales
-- `getLocaleByLanguage(word)` - Search by language name
+- `getLocaleByCode(code)` — Get locale by language code
+- `getLocaleList()` — Get all available locales
+- `getLocaleByLanguage(word, options?)` — Search by language name
+- `isLocale(value)` — Type guard for lookup results
 
 ## Sponsor & Support
 
@@ -56,4 +73,4 @@ Or, if you're looking for private support or help in customizing the experience,
 
 ---
 
-**MEDHIRA** - Engineering Intelligence Across Everything
+**MEDHIRA** — Engineering Intelligence Across Everything

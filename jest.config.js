@@ -1,11 +1,17 @@
+/** @type {import('jest').Config} */
 module.exports = {
-  transform: {
-    '^.+\\.tsx?$': ['ts-jest', {
-      tsconfig: {
-        types: ['jest', 'node']
-      }
-    }]
-  },
+  preset: 'ts-jest',
+  testEnvironment: 'node',
   testRegex: '(/__tests__/.*|\\.(test|spec))\\.(jsx?|tsx?)$',
-  testPathIgnorePatterns: ['/lib/']
+  testPathIgnorePatterns: ['/lib/'],
+  transform: {
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      {
+        tsconfig: {
+          types: ['jest', 'node'],
+        },
+      },
+    ],
+  },
 };

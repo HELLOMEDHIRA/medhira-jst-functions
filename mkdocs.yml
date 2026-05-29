@@ -6,7 +6,7 @@ site_author: MEDHIRA Team
 repo_url: https://github.com/HELLOMEDHIRA/medhira-jst-functions
 repo_name: HELLOMEDHIRA/medhira-jst-functions
 
-copyright: "Copyright &copy; 2024 MEDHIRA - Engineering Intelligence Across Everything"
+copyright: "Copyright &copy; 2025 MEDHIRA - Engineering Intelligence Across Everything"
 
 theme:
   name: material
@@ -53,8 +53,10 @@ nav:
   - Getting Started:
       - Installation: getting-started/installation.md
       - Quick Start: getting-started/quick-start.md
+  - Architecture: architecture.md
   - API Reference:
       - Functions: api/functions.md
+      - TypeScript Types: api/typescript.md
   - Use Cases:
       - User Language: use-cases/user-language.md
       - Language Dropdown: use-cases/language-dropdown.md
@@ -72,5 +74,5 @@ extra:
       link: https://linkedin.com/company/medhira
     - icon: fontawesome/brands/npm
       link: https://www.npmjs.com/package/medhira-jst-functions
-  version: 0.0.1
-  release: 0.0.1
+  version: 0.1.0
+  release: 0.1.0

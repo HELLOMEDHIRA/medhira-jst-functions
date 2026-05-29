@@ -1,3 +1,12 @@
+# Compiled output
+lib/
+
+# MkDocs build output
+site/
+
+# npm pack artifacts
+*.tgz
+
 # Logs
 logs
 *.log

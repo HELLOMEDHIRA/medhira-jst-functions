@@ -9,38 +9,29 @@ import { getLocaleList } from 'medhira-jst-functions';
 
 function getLanguageOptions() {
   const locales = getLocaleList();
-  const options = [];
 
-  for (const code in locales) {
-    const locale = locales[code];
-    const label = locale.location
+  return Object.entries(locales).map(([code, locale]) => ({
+    value: code,
+    label: locale.location
       ? `${locale.language} (${locale.location})`
-      : locale.language;
-
-    options.push({
-      value: code,
-      label: label
-    });
-  }
-
-  return options;
+      : locale.language,
+  }));
 }
 
 const options = getLanguageOptions();
-console.log(options.slice(0, 5));
+console.log(options.slice(0, 4));
 // [
 //   { value: 'aa', label: 'Afar' },
-//   { value: 'aa-DJ', label: 'Afar (Djibouti)' },
-//   { value: 'aa-ER', label: 'Afar (Eritrea)' },
-//   { value: 'aa-ET', label: 'Afar (Ethiopia)' },
-//   { value: 'aaa', label: 'Afar' }
+//   { value: 'aa-dj', label: 'Afar (Djibouti)' },
+//   { value: 'aa-er', label: 'Afar (Eritrea)' },
+//   { value: 'aa-et', label: 'Afar (Ethiopia)' }
 // ]
 ```
 
 ## Grouped by Language
 
 ```js
-import { getLocaleList, getLocaleByLanguage } from 'medhira-jst-functions';
+import { getLocaleList } from 'medhira-jst-functions';
 
 function getGroupedLanguages() {
   const locales = getLocaleList();
@@ -56,7 +47,7 @@ function getGroupedLanguages() {
 
     groups[lang].push({
       value: code,
-      label: locale.location || 'World'
+      label: locale.location || 'World',
     });
   }
 
@@ -65,7 +56,7 @@ function getGroupedLanguages() {
 
 const grouped = getGroupedLanguages();
 console.log(Object.keys(grouped).slice(0, 3));
-// ['Afar', 'Abkhaz', 'Avaric']
+// ['Afar', 'Afrikaans', 'Aghem']
 ```
 
 ## Searchable Dropdown
@@ -76,12 +67,12 @@ import { getLocaleByLanguage } from 'medhira-jst-functions';
 function searchLanguages(query) {
   if (!query) return [];
 
-  return getLocaleByLanguage(query).slice(0, 10);
+  return getLocaleByLanguage(query, { exact: true }).slice(0, 10);
 }
 
 const results = searchLanguages('English');
-console.log(results.map(r => r.tag));
-// ['en-001', 'en-029', 'en-150', 'en-AE', 'en-AG', 'en-AI', 'en-AU', 'en-BB', 'en-BE', 'en-BM']
+console.log(results.map((locale) => locale.tag));
+// ['en-001', 'en-029', 'en-150', 'en-AE', 'en-AG', 'en-AI', 'en-AS', 'en-AT', 'en-AU', 'en-BB']
 ```
 
 ## Next Section

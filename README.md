@@ -1,159 +1,171 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/HELLOMEDHIRA/medhira/main/assets/medhira-logo.png" alt="MEDHIRA Logo" width="200"/>
+  <img src="https://raw.githubusercontent.com/HELLOMEDHIRA/medhira/main/assets/medhira-logo.png" alt="MEDHIRA Logo" width="180"/>
+</p>
+
+<h1 align="center">medhira-jst-functions</h1>
+
+<p align="center">
+  <strong>Zero-dependency locale utilities for JavaScript and TypeScript</strong>
 </p>
 
 <p align="center">
-  <strong>Engineering Intelligence Across Everything</strong>
+  <a href="https://www.npmjs.com/package/medhira-jst-functions"><img src="https://img.shields.io/npm/v/medhira-jst-functions.svg?style=flat-square" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/medhira-jst-functions"><img src="https://img.shields.io/npm/l/medhira-jst-functions.svg?style=flat-square" alt="License"/></a>
+  <a href="https://medhira-jst-functions.readthedocs.io"><img src="https://img.shields.io/badge/docs-readthedocs-blue?style=flat-square" alt="Documentation"/></a>
+  <a href="https://github.com/HELLOMEDHIRA/medhira-jst-functions"><img src="https://img.shields.io/github/stars/HELLOMEDHIRA/medhira-jst-functions?style=flat-square" alt="GitHub stars"/></a>
+</p>
+
+<p align="center">
+  Lookup, list, and search 800+ locale entries with full TypeScript support.<br/>
+  Works in Node.js, React Native, and Expo.
 </p>
 
 ---
 
-# medhira-jst-functions
+## Features
 
-MEDHIRA JST Functions is a JavaScript/TypeScript utility package that provides functions for locale and language handling. It helps developers work with native language codes and related information.
+| | |
+|---|---|
+| **Locale lookup** | Resolve BCP-47 style codes such as `en-us` or `en-US` |
+| **Language search** | Find locales by language name with substring or exact matching |
+| **Complete dataset** | 828 locale entries with language, location, tag, and LCID id |
+| **TypeScript ready** | Exported types and `isLocale()` type guard |
+| **Zero dependencies** | Lightweight runtime with no external packages |
+| **Immutable API** | Public helpers never expose mutable internal state |
 
-## Why MEDHIRA?
+## Architecture
 
-In modern applications, internationalization is key. **MEDHIRA JST Functions** provides:
-
-- **Locale Lookup** - Find locale by language code
-- **Language Search** - Search locales by language name
-- **Complete List** - Access all available locales
-- **TypeScript Support** - Full type definitions
-- **Zero Dependencies** - Lightweight and fast
+```mermaid
+flowchart LR
+    A[Your App] --> B[getLocaleByCode]
+    A --> C[getLocaleList]
+    A --> D[getLocaleByLanguage]
+    B --> E[(Locale Dataset)]
+    C --> E
+    D --> E
+    B --> F[LocaleInterface | null]
+    C --> G[LocaleKeyInterface copy]
+    D --> H[LocaleInterface array]
+```
 
 ## Installation
 
 ```bash
-# NPM
 npm install medhira-jst-functions
+```
 
-# React Native
-npm install --save medhira-jst-functions
+```bash
+yarn add medhira-jst-functions
+```
 
-# Expo
+```bash
+pnpm add medhira-jst-functions
+```
+
+```bash
 npx expo install medhira-jst-functions
 ```
 
-## Functions
-
-### getLocaleByCode
-
-Get locale information by language code.
+## Quick Start
 
 ```js
-import { getLocaleByCode } from 'medhira-jst-functions';
+import {
+  getLocaleByCode,
+  getLocaleList,
+  getLocaleByLanguage,
+  isLocale,
+} from 'medhira-jst-functions';
 
-console.log(getLocaleByCode('aa'));
+const locale = getLocaleByCode('en-US');
 
-// Output
-{ id: 4096, language: 'Afar', location: null, tag: 'aa' }
-```
-
-### getLocaleList
-
-Get all available locales.
-
-```js
-import { getLocaleList } from 'medhira-jst-functions';
-
-console.log(getLocaleList());
-
-// Output: List of all available Languages with details
-{
-  aa: { id: 4096, language: 'Afar', location: null, tag: 'aa' },
-  'aa-dj': { id: 4096, language: 'Afar', location: 'Djibouti', tag: 'aa-DJ' },
-  'aa-er': { id: 4096, language: 'Afar', location: 'Eritrea', tag: 'aa-ER' },
-  'aa-et': { id: 4096, language: 'Afar', location: 'Ethiopia', tag: 'aa-ET' },
-  ...
+if (isLocale(locale)) {
+  console.log(`${locale.language} (${locale.location})`);
+  // English (United States)
 }
+
+console.log(Object.keys(getLocaleList()).length);
+// 828
+
+console.log(getLocaleByLanguage('Spanish', { exact: true }).length);
+// 28
 ```
 
-### getLocaleByLanguage
+## API
 
-Search locales by language name.
+| Function | Description | Returns |
+|---|---|---|
+| `getLocaleByCode(code)` | Lookup by locale code, case-insensitive | `LocaleInterface \| null` |
+| `getLocaleList()` | Get all locales as a safe copy | `LocaleKeyInterface` |
+| `getLocaleByLanguage(word, options?)` | Search by language name | `LocaleInterface[]` |
+| `isLocale(value)` | Type guard for nullable lookup results | `boolean` |
 
-```js
-import { getLocaleByLanguage } from 'medhira-jst-functions';
-
-console.log(getLocaleByLanguage('en'));
-
-// Output: Returns the list of all tags ending with 'english'
-[
-  { id: 4096, language: 'English', location: 'World', tag: 'en-001' },
-  { id: 9225, language: 'English', location: 'Caribbean', tag: 'en-029' },
-  { id: 4096, language: 'English', location: 'Europe', tag: 'en-150' },
-  { id: 19465, language: 'English', location: 'United Arab Emirates', tag: 'en-AE' },
-  ...
-]
-```
+Full reference: [Documentation](https://medhira-jst-functions.readthedocs.io)
 
 ## Use Cases
 
-### User Language Selection
+### User language selection
 
 ```js
-import { getLocaleByCode, getLocaleByLanguage } from 'medhira-jst-functions';
+import { getLocaleByCode, isLocale } from 'medhira-jst-functions';
 
-// Get user's preferred language
-const userLang = 'en-US';
+const userLang = navigator.language ?? 'en-US';
 const locale = getLocaleByCode(userLang);
 
-if (typeof locale !== 'string') {
+if (isLocale(locale)) {
   console.log(`Selected: ${locale.language} (${locale.location})`);
 }
 ```
 
-### Language Dropdown
+### Language dropdown
 
 ```js
 import { getLocaleList } from 'medhira-jst-functions';
 
-// Populate language dropdown
-const locales = getLocaleList();
-const languageOptions = Object.entries(locales).map(([code, info]) => ({
+const options = Object.entries(getLocaleList()).map(([code, info]) => ({
   value: code,
-  label: `${info.language}${info.location ? ` (${info.location})` : ''}`
+  label: info.location ? `${info.language} (${info.location})` : info.language,
 }));
 ```
 
-### Search Languages
+## Documentation
 
-```js
-import { getLocaleByLanguage } from 'medhira-jst-functions';
+- [Installation](https://medhira-jst-functions.readthedocs.io/en/latest/getting-started/installation/)
+- [Quick Start](https://medhira-jst-functions.readthedocs.io/en/latest/getting-started/quick-start/)
+- [API Reference](https://medhira-jst-functions.readthedocs.io/en/latest/api/functions/)
+- [Architecture](https://medhira-jst-functions.readthedocs.io/en/latest/architecture/)
+- [Contributing](https://medhira-jst-functions.readthedocs.io/en/latest/about/contributing/)
 
-// Search for Spanish locales
-const spanishLocales = getLocaleByLanguage('Spanish');
-console.log(spanishLocales);
+## Development
+
+```bash
+npm install
+npm test
+npm run lint
+npm run build
+npm run validate:locales
 ```
 
 ## Contributing
 
-Contributions are welcome! Please follow these guidelines:
-
-1. Fork the repository
-2. Create a feature branch
-3. Submit a pull request
+Contributions are welcome. Please open an issue or pull request on GitHub.
 
 ## Sponsor & Support
 
 To keep this library maintained and up-to-date, please consider sponsoring it on GitHub.
 
-Or, if you're looking for private support or help in customizing the experience, reach out to us at **hello.medhira@gmail.com**
+For private support or customization help, contact **hello.medhira@gmail.com**.
 
 ## About MEDHIRA
 
-**MEDHIRA** - Engineering Intelligence Across Everything
+**MEDHIRA** — Engineering Intelligence Across Everything
 
-- Website: [https://medhira.readthedocs.io/en/latest/](https://medhira.readthedocs.io/en/latest/)
-- GitHub: [https://github.com/HELLOMEDHIRA](https://github.com/HELLOMEDHIRA)
+- Website: [medhira.readthedocs.io](https://medhira.readthedocs.io/en/latest/)
+- GitHub: [HELLOMEDHIRA](https://github.com/HELLOMEDHIRA)
 - Email: hello.medhira@gmail.com
-
----
 
 ## License
 
-Apache-2.0
+Apache-2.0 — see [LICENSE](LICENSE).
 
 ---
 

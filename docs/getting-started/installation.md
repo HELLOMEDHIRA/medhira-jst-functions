@@ -14,8 +14,11 @@ This guide will help you install MEDHIRA JST Functions.
 # NPM
 npm install medhira-jst-functions
 
-# React Native
-npm install --save medhira-jst-functions
+# Yarn
+yarn add medhira-jst-functions
+
+# pnpm
+pnpm add medhira-jst-functions
 
 # Expo
 npx expo install medhira-jst-functions
@@ -29,10 +32,10 @@ Check that the package is installed correctly:
 import { getLocaleList } from 'medhira-jst-functions';
 
 const locales = getLocaleList();
-console.log(Object.keys(locales).length); // Should show number of locales
+console.log(Object.keys(locales).length); // 828
 ```
 
 ## Next Steps
 
-- [Quick Start](quick-start.md) - Get up and running
-- [API Reference](../api/functions.md) - Available functions
+- [Quick Start](quick-start.md) — Get up and running
+- [API Reference](../api/functions.md) — Available functions
